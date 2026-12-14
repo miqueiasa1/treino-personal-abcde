@@ -1,4 +1,4 @@
-TREINO PERSONAL ABCDE — versão corrigida (PWA)
+TREINO PERSONAL ABCDE — app de treino (PWA)
 
 ANTES DE TUDO
   No app antigo: App & Nuvem > "Baixar Backup (.JSON)".
@@ -20,10 +20,10 @@ ANTES DE TUDO
    iPhone: Safari > Compartilhar > Adicionar à Tela de Início.
 
 ATUALIZAÇÕES FUTURAS
-   Ao trocar o index.html, aumente o número em CACHE = "abcde-v11" (ex.: "abcde-v12") no sw.js.
+   Ao trocar o index.html, aumente o número em CACHE = "abcde-v12" (ex.: "abcde-v13") no sw.js.
 
 PERSONAL IA (análise de execução pela câmera)
-   Os arquivos da IA ficam na pasta "mediapipe" (~28 MB). Suba a pasta inteira.
+   Os arquivos da IA ficam na pasta "mediapipe" (~28 MB, em partes de 2,5 MB). Suba a pasta inteira.
    No celular, toque no botão 📷 ao lado das séries. A primeira vez baixa o modelo;
    depois funciona sem internet. O vídeo é processado no próprio celular.
    Funciona só com o app publicado em https, não abrindo o arquivo direto.

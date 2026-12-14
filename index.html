@@ -3602,12 +3602,27 @@
             }
 
             /* ---------- IA ---------- */
+            // Arquivos grandes vêm em partes de 2,5 MB (limite do envio para o GitHub) e são remontados aqui
+            const PARTS = { "pose_landmarker_full.task": 4, "vision_wasm_internal.wasm": 4, "vision_wasm_nosimd_internal.wasm": 4 };
+            async function fetchJoined(path, name) {
+                const n = PARTS[name];
+                const bufs = await Promise.all(Array.from({ length: n }, (_, i) => fetch(`${path}.part${i}`).then(r => {
+                    if (!r.ok) throw new Error(`Falha ao baixar ${name} (parte ${i}): ${r.status}`);
+                    return r.arrayBuffer();
+                })));
+                const out = new Uint8Array(bufs.reduce((a, b) => a + b.byteLength, 0));
+                let off = 0; bufs.forEach(b => { out.set(new Uint8Array(b), off); off += b.byteLength; });
+                return out;
+            }
             async function loadLandmarker() {
                 if (landmarker) return landmarker;
                 if (!loadingPromise) loadingPromise = (async () => {
                     const vision = await import(`${MP_BASE}/vision_bundle.mjs`);
                     const files = await vision.FilesetResolver.forVisionTasks(`${MP_BASE}/wasm`);
-                    const opts = d => ({ baseOptions: { modelAssetPath: MODEL, delegate: d }, runningMode: "VIDEO", numPoses: 1,
+                    const wasmName = /nosimd/.test(files.wasmBinaryPath) ? "vision_wasm_nosimd_internal.wasm" : "vision_wasm_internal.wasm";
+                    const [wasm, model] = await Promise.all([fetchJoined(`${MP_BASE}/wasm/${wasmName}`, wasmName), fetchJoined(MODEL, "pose_landmarker_full.task")]);
+                    files.wasmBinaryPath = URL.createObjectURL(new Blob([wasm], { type: "application/wasm" }));
+                    const opts = d => ({ baseOptions: { modelAssetBuffer: model, delegate: d }, runningMode: "VIDEO", numPoses: 1,
                                          minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
                     try { landmarker = await vision.PoseLandmarker.createFromOptions(files, opts("GPU")); }
                     catch (e) { console.warn("GPU indisponível, usando CPU", e); landmarker = await vision.PoseLandmarker.createFromOptions(files, opts("CPU")); }
