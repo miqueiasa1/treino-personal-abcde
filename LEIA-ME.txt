@@ -1,0 +1,29 @@
+TREINO PERSONAL ABCDE — versão corrigida (PWA)
+
+ANTES DE TUDO
+  No app antigo: App & Nuvem > "Baixar Backup (.JSON)".
+
+1) SUPABASE (uma vez só)
+   Supabase > SQL Editor > cole o arquivo supabase_treino_sync.sql > Run.
+   Se já existia a tabela antiga, descomente a linha "drop table" do topo.
+
+2) HOSPEDAR (necessário para instalar e funcionar offline)
+   Opção mais rápida: app.netlify.com/drop > arraste ESTA PASTA inteira.
+   Alternativa: GitHub Pages com os arquivos na raiz do repositório.
+   Abrir o index.html direto do celular também funciona, mas sem instalação nem modo offline.
+
+3) NO CELULAR
+   Abra o link https, App & Nuvem > "Importar Backup (.JSON)".
+   Preencha URL + Publishable/Anon Key. O Código de Atleta já vem gerado:
+   copie e cole o MESMO código nos outros aparelhos.
+   Android: botão "Instalar App Agora" (ou menu ⋮ > Instalar app).
+   iPhone: Safari > Compartilhar > Adicionar à Tela de Início.
+
+ATUALIZAÇÕES FUTURAS
+   Ao trocar o index.html, aumente o número em CACHE = "abcde-v11" (ex.: "abcde-v12") no sw.js.
+
+PERSONAL IA (análise de execução pela câmera)
+   Os arquivos da IA ficam na pasta "mediapipe" (~28 MB). Suba a pasta inteira.
+   No celular, toque no botão 📷 ao lado das séries. A primeira vez baixa o modelo;
+   depois funciona sem internet. O vídeo é processado no próprio celular.
+   Funciona só com o app publicado em https, não abrindo o arquivo direto.
