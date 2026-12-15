@@ -1,6 +1,6 @@
 // Service Worker do Treino ABCDE: deixa o app abrir sem internet.
 // Ao publicar uma nova versão do index.html, aumente o número abaixo.
-const CACHE = "abcde-v12";
+const CACHE = "abcde-v13";
 const IA_CACHE = "abcde-ia-v1"; // modelo de IA (~20 MB): baixado só uma vez
 const CORE = [
   "./",
