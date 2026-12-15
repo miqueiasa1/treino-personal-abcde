@@ -20,7 +20,7 @@ ANTES DE TUDO
    iPhone: Safari > Compartilhar > Adicionar à Tela de Início.
 
 ATUALIZAÇÕES FUTURAS
-   Ao trocar o index.html, aumente o número em CACHE = "abcde-v13" (ex.: "abcde-v14") no sw.js.
+   Ao trocar o index.html, aumente o número em CACHE = "abcde-v14" (ex.: "abcde-v15") no sw.js.
 
 PERSONAL IA (análise de execução pela câmera)
    Os arquivos da IA ficam na pasta "mediapipe" (~28 MB, em partes de 2,5 MB). Suba a pasta inteira.

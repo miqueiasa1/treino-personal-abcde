@@ -1,6 +1,6 @@
 // Service Worker do Treino ABCDE: deixa o app abrir sem internet.
 // Ao publicar uma nova versão do index.html, aumente o número abaixo.
-const CACHE = "abcde-v13";
+const CACHE = "abcde-v14";
 const IA_CACHE = "abcde-ia-v1"; // modelo de IA (~20 MB): baixado só uma vez
 const CORE = [
   "./",
@@ -48,7 +48,7 @@ self.addEventListener("fetch", event => {
   // Página: tenta a rede primeiro (pega atualizações), cai no cache se estiver offline
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: "no-cache", credentials: "same-origin" })
         .then(res => {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put("./index.html", copy));
