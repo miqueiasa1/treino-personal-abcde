@@ -193,8 +193,8 @@
         .pa-icon-btn { width: 40px; height: 40px; border-radius: 12px; background: #1E293B; border: 1px solid #334155; font-size: 18px; color: #E2E8F0; cursor: pointer; flex-shrink: 0; }
         .pa-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
         .pa-wrap { max-width: 560px; margin: 0 auto; padding: 10px 12px 18px; }
-        .pa-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
-        .pa-tab { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; border-radius: 12px; background: #111A2C; border: 1px solid #1E293B; color: #94A3B8; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .pa-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 8px; }
+        .pa-tab { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 1px; border-radius: 11px; background: #111A2C; border: 1px solid #1E293B; color: #94A3B8; font-size: 10px; font-weight: 700; cursor: pointer; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .pa-tab b { font: 800 15px 'JetBrains Mono', monospace; color: #CBD5E1; }
         .pa-tab.on { background: rgba(20,184,166,.16); border-color: rgba(45,212,191,.6); color: #99F6E4; }
         .pa-tab.on b { color: #5EEAD4; }
@@ -272,7 +272,7 @@
                             <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-none">Treino Personal ABCDE</h1>
                             <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-slate-500" title="Status da Nuvem"></span>
                         </div>
-                        <p class="text-[10px] text-slate-400 mt-0.5">60 min • Personal IA • versão 15 • 16/12</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">60 min • Personal IA • versão 16 • 16/12</p>
                     </div>
                 </div>
 
@@ -2842,6 +2842,48 @@
                     },
                     inset: insetY,
                     labels: (J, e, o) => o.mini ? [] : [{ x: 35, y: 76.5, t: "visto de trás", size: 5.6, fixed: true }]
+                },
+                // 7. Abertura de peito sentado (mãos no assento, atrás do quadril): do corpo largado ao peito alto
+                seated_open: {
+                    view: "side", box: [26, 31, 116, 98.6],
+                    pose: (e) => ({ hip: [80, 116], sp: [lerp(-99, -86, e), lerp(-76, -92, e), lerp(-60, -95, e)], nk: lerp(-47, -92, e), hp: lerp(15, 2, e), pro: lerp(3, -2.5, e),
+                                    hand: [64.5, 118.3], elb: [-1, 0.2], hand2: [62.5, 118.3], elb2: [-1, 0.2],
+                                    ankle: [114, FLOOR - 4], knee: [0, -1], ft: 0, ankle2: [111, FLOOR - 4], ft2: 0 }),
+                    back: (ctx) => {
+                        rbox(ctx, 52, 82, 5, 40, 2, C.prop2); rbox(ctx, 50, 80, 9, 5, 2.5, C.prop3);
+                        rbox(ctx, 52, 120, 40, 4.5, 1.5, C.prop3);
+                        ctx.fillStyle = C.prop2; ctx.fillRect(54, 124, 2.6, FLOOR - 124); ctx.fillRect(88, 124, 2.6, FLOOR - 124);
+                    },
+                    fore: (ctx, J, e, o) => {
+                        glow(ctx, add(add(J.T, J.u2, 8), J.f2, 11), 10, 7, 0, C.stretch, e);
+                        glow(ctx, add(add(J.T, J.u2, 3), J.f2, -7.5), 10, 7, 0, C.work, 0.3 + 0.7 * e);
+                        const k = o.phase === "move" ? 1 : o.demo ? 0.6 * (1 - Math.abs(e - 0.5) * 2) : 0;
+                        arcArrow(ctx, J.hip, 56, -62, -93, C.arrow, 2.2, k);
+                    },
+                    labels: (J, e, o) => o.mini ? [] : [{ x: 64, y: 127.6, t: "mãos no assento", size: 4.4 }]
+                },
+                // 8. Alcance acima da cabeça deitado (panturrilhas no sofá)
+                supine_reach: {
+                    view: "side", box: [16, 58, 168, 142.9],
+                    pose: (e) => {
+                        const a = lerp(-90, -192, e);
+                        return { hip: [122, 147], sp: [180, 180, 180], nk: 180, hp: lerp(-90, -95, e), ua: a, fa: a, ua2: a + 2, fa2: a + 2,
+                                 th: -90, sh: 0, ft: -80, th2: -92, sh2: -2, ft2: -80 };
+                    },
+                    back: (ctx) => {
+                        rbox(ctx, 6, FLOOR - 2.5, 130, 3, 1.5, "#2D3B52");
+                        rbox(ctx, 170, 84, 11, 52, 3, C.prop2);
+                        rbox(ctx, 137, 116, 42, 20, 4, C.prop3);
+                        ctx.fillStyle = C.prop2; ctx.fillRect(140, 136, 3, FLOOR - 136); ctx.fillRect(173, 136, 3, FLOOR - 136);
+                    },
+                    fore: (ctx, J, e, o) => {
+                        glow(ctx, add(J.S, [11, 2]), 13, 5.5, 0, C.stretch, e);
+                        glow(ctx, add(J.S, [-1, -3]), 6, 6, 0, C.stretch, e * 0.7);
+                        const k = o.phase === "move" ? 1 : o.demo ? 0.6 * (1 - Math.abs(e - 0.5) * 2) : 0;
+                        arcArrow(ctx, J.S, 34, -96, -172, C.arrow, 2.2, k);
+                        if (e > 0.6) dashed(ctx, [J.B[0] - 26, FLOOR - 0.8], [J.B[0] + 6, FLOOR - 0.8], "rgba(52,211,153,0.85)", 1.4, [3, 2]);
+                    },
+                    labels: (J, e, o) => o.mini ? [] : [{ x: 156, y: 146, t: "SOFÁ", size: 5.2 }, { x: 104, y: 166.5, t: "lombar no chão", size: 4.6, color: "#6EE7B7" }]
                 }
             };
             // mãos atrás da cabeça (dependem da posição da cabeça)
@@ -4557,7 +4599,7 @@
         /* ===== CORRETIVO POSTURAL: 4 exercícios guiados (tela própria, 2x ao dia) ===== */
         const Postura = (() => {
             const EXS = [
-                { id: "chin", anim: "chin_tuck", name: "Queixo para trás na parede", fix: "Cabeça projetada à frente", dose: "10× • segure 5 s",
+                { id: "chin", anim: "chin_tuck", name: "Queixo para trás na parede", fix: "Cabeça projetada à frente", dose: "10× • segure 5 s", tab: "Queixo",
                   steps: ["Calcanhares a um palmo da parede. Bumbum, costas e ombros encostados.",
                           "Olhando reto, deslize o queixo para trás (como quem faz papada) até a nuca encostar na parede.",
                           "Segure 5 s e solte devagar. O rosto não sobe nem desce."],
@@ -4565,15 +4607,24 @@
                   avoid: "Olhar para cima ou para baixo: o rosto só desliza para trás, na linha do olhar.",
                   caps: { intro: "Costas e ombros na parede, olhar reto", move: "Deslize o queixo para trás", hold: "Segure: nuca encostada na parede", back: "Solte devagar", rest: "Relaxe" },
                   plan: { kind: "reps", reps: 10, move: 1.2, hold: 5, back: 1.2, rest: 0.6 } },
-                { id: "pec", anim: "pec_door", name: "Peitoral no batente da porta", fix: "Ombros girados para dentro", dose: "2× 30 s de cada lado",
+                { id: "pec", anim: "pec_door", name: "Peitoral no batente da porta", fix: "Ombros girados para dentro", dose: "30 s de cada lado", tab: "Peitoral",
                   steps: ["Antebraço apoiado no batente, cotovelo na altura do ombro ou um pouco abaixo.",
                           "Dê um passo curto à frente: o peito passa pela porta e o braço fica parado no batente.",
                           "Segure 30 s respirando, sentindo a frente do peito alongar (laranja). Depois troque de lado."],
                   feel: "Alongamento na frente do peito e do ombro.",
                   avoid: "Pontada na frente do ombro: abaixe o cotovelo e diminua o passo. Não arqueie a lombar.",
                   caps: { intro: "Antebraço no batente, cotovelo na altura do ombro", move: "Passo à frente, braço parado", hold: "Segure respirando", back: "Volte devagar", rest: "Troque de lado" },
-                  plan: { kind: "sides", sides: ["D", "E", "D", "E"], move: 2, hold: 30, back: 2, rest: 3 } },
-                { id: "tor", anim: "thoracic_chair", name: "Extensão das costas na cadeira", fix: "Costas altas arredondadas", dose: "10×",
+                  plan: { kind: "sides", sides: ["D", "E"], move: 2, hold: 30, back: 2, rest: 3 } },
+                { id: "open", anim: "seated_open", name: "Abertura de peito sentado", fix: "Ombros girados para dentro", dose: "8× • segure 3 s", tab: "Abertura",
+                  steps: ["Sente na metade da frente da cadeira (ou do sofá), pés no chão, mãos apoiadas no assento atrás do quadril.",
+                          "Comece largado, com as costas arredondadas, como quem está no celular.",
+                          "Puxe o ar e suba o peito: ombros para trás e para baixo, queixo levemente para trás. Segure 3 s e solte."],
+                  feel: "Abre a frente do peito (laranja) e trabalha o meio das costas (verde).",
+                  avoid: "Jogar a cabeça para trás ou arquear a lombar: quem sobe é o peito.",
+                  stepOf: { intro: 0, back: 1, rest: 1, move: 2, hold: 2 },
+                  caps: { intro: "Mãos no assento, atrás do quadril", move: "Suba o peito: ombros para trás e para baixo", hold: "Segure", back: "Solte o corpo", rest: "Respire" },
+                  plan: { kind: "reps", reps: 8, move: 1.5, hold: 3, back: 1.5, rest: 0.6 } },
+                { id: "tor", anim: "thoracic_chair", name: "Extensão das costas na cadeira", fix: "Costas altas arredondadas", dose: "10×", tab: "Costas",
                   steps: ["Sente com a borda do encosto no meio das costas, logo abaixo das escápulas.",
                           "Cruze os braços no peito.",
                           "Solte o ar e leve o peito para cima e para trás por cima do encosto. Volte devagar."],
@@ -4581,15 +4632,24 @@
                   avoid: "Arquear a lombar ou jogar só a cabeça para trás: o movimento acontece acima do encosto.",
                   caps: { intro: "Encosto no meio das costas, braços cruzados", move: "Solte o ar e abra o peito para trás", hold: "Segure", back: "Volte devagar", rest: "Inspire" },
                   plan: { kind: "reps", reps: 10, move: 1.6, hold: 1.2, back: 1.6, rest: 0.6 } },
-                { id: "trap", anim: "trap_stretch", name: "Alongamento do trapézio direito", fix: "Tensão no trapézio direito", dose: "2× 30 s",
+                { id: "trap", anim: "trap_stretch", name: "Alongamento do trapézio direito", fix: "Tensão no trapézio direito", dose: "2× 30 s", tab: "Trapézio",
                   steps: ["Sentado, segure o assento da cadeira com a mão direita: o ombro direito fica baixo.",
                           "Passe a mão esquerda por cima da cabeça e apoie do lado direito.",
                           "Leve a orelha esquerda em direção ao ombro esquerdo, só com o peso da mão. Segure 30 s respirando."],
                   feel: "Alongamento suave do lado direito do pescoço até o ombro (laranja).",
                   avoid: "Puxar com força ou deixar o ombro direito subir. Alongar é desconforto leve, nunca dor ou formigamento.",
                   caps: { intro: "Mão direita no assento, mão esquerda por cima da cabeça", move: "Orelha esquerda em direção ao ombro", hold: "Segure respirando", back: "Volte devagar", rest: "Descanse" },
-                  plan: { kind: "sides", sides: ["D", "D"], move: 2, hold: 30, back: 2, rest: 4 } }
+                  plan: { kind: "sides", sides: ["D", "D"], move: 2, hold: 30, back: 2, rest: 4 } },
+                { id: "reach", anim: "supine_reach", name: "Alcance acima da cabeça deitado", fix: "Ombros fechados e costas altas", dose: "8× • devagar", tab: "Alcance",
+                  steps: ["Deite de barriga para cima com as panturrilhas apoiadas no sofá ou numa cadeira (quadril e joelhos a 90°).",
+                          "Braços esticados apontando para o teto, lombar encostada no chão.",
+                          "Solte o ar e leve os braços para trás da cabeça, até onde não doer. Segure 2 s e volte para o teto."],
+                  feel: "Alonga as laterais das costas e a frente do ombro (laranja).",
+                  avoid: "Lombar descolando do chão ou costelas abrindo. Se o ombro direito pinçar, pare antes de chegar ao chão.",
+                  caps: { intro: "Panturrilhas no sofá, braços para o teto", move: "Braços para trás da cabeça, soltando o ar", hold: "Segure: lombar no chão", back: "Volte para o teto", rest: "Puxe o ar" },
+                  plan: { kind: "reps", reps: 8, move: 2.5, hold: 2, back: 2.5, rest: 0.6 } }
             ];
+            const N = EXS.length;
             const STEP_OF = { intro: 0, move: 1, hold: 2, back: 2, rest: 0 };
             const NUM = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"];
             const SIDE = { D: "direito", E: "esquerdo" };
@@ -4707,12 +4767,12 @@
 
             function paintExercise() {
                 const ex = EXS[cur];
-                el.Title.textContent = `${cur + 1}/4 • ${ex.name}`;
+                el.Title.textContent = `${cur + 1}/${N} • ${ex.name}`;
                 el.Dose.innerHTML = `<b>${ex.dose}</b> • corrige: <span>${escapeHtml(ex.fix.toLowerCase())}</span>`;
                 el.Steps.innerHTML = ex.steps.map((s, i) => `<li data-i="${i}"><span>${i + 1}</span><p>${escapeHtml(s)}</p></li>`).join("");
                 el.Feel.innerHTML = `<b>Sinta:</b> ${escapeHtml(ex.feel)}`;
                 el.Avoid.innerHTML = `<b>Evite:</b> ${escapeHtml(ex.avoid)}`;
-                el.Tabs.innerHTML = EXS.map((x, i) => `<button type="button" class="pa-tab ${i === cur ? "on" : ""} ${run && i < cur ? "ok" : ""}" ${run ? "disabled" : ""} onclick="Postura.go(${i})"><b>${i + 1}</b>${["Queixo", "Peitoral", "Costas", "Trapézio"][i]}</button>`).join("");
+                el.Tabs.innerHTML = EXS.map((x, i) => `<button type="button" class="pa-tab ${i === cur ? "on" : ""} ${run && i < cur ? "ok" : ""}" ${run ? "disabled" : ""} onclick="Postura.go(${i})"><b>${i + 1}</b>${x.tab}</button>`).join("");
                 paintActions();
             }
             function paintActions() {
@@ -4724,9 +4784,9 @@
                         <button type="button" class="pa-btn pa-btn-ghost" onclick="Postura.skip()">Pular ⏭</button>`;
                 } else {
                     el.Actions.className = "pa-actions";
-                    el.Actions.innerHTML = `<button type="button" class="pa-btn pa-btn-ghost" onclick="Postura.go(${(cur + 3) % 4})" aria-label="Anterior">◀</button>
+                    el.Actions.innerHTML = `<button type="button" class="pa-btn pa-btn-ghost" onclick="Postura.go(${(cur + N - 1) % N})" aria-label="Anterior">◀</button>
                         <button type="button" class="pa-btn pa-btn-main" onclick="Postura.start()">▶ Fazer guiado • ${min} min</button>
-                        <button type="button" class="pa-btn pa-btn-ghost" onclick="Postura.go(${(cur + 1) % 4})" aria-label="Próximo">▶</button>`;
+                        <button type="button" class="pa-btn pa-btn-ghost" onclick="Postura.go(${(cur + 1) % N})" aria-label="Próximo">▶</button>`;
                 }
             }
             function setCaption(seg, ex) {
@@ -4736,7 +4796,7 @@
                 if (!run && seg.type === "hold" && ex.plan.hold >= 10) cap += ` (${ex.plan.hold} s)`;
                 if (!run && seg.type === "hold" && ex.plan.hold < 10 && ex.plan.hold >= 3) cap += ` ${ex.plan.hold} s`;
                 if (el.Cap.textContent !== cap) el.Cap.textContent = cap;
-                const st = STEP_OF[seg.type];
+                const st = (ex.stepOf || STEP_OF)[seg.type];
                 el.Steps.querySelectorAll("li").forEach(li => li.classList.toggle("on", +li.dataset.i === st));
             }
 
@@ -4823,7 +4883,7 @@
                 document.body.style.overflow = "";
                 renderRow();
             }
-            function go(i) { if (run) return; cur = (i + 4) % 4; demo = null; el.Done.classList.add("hidden"); paintExercise(); }
+            function go(i) { if (run) return; cur = (i + N) % N; demo = null; el.Done.classList.add("hidden"); paintExercise(); }
             function start() {
                 const segs = []; EXS.forEach((_, i) => segs.push(...exSegs(i)));
                 run = { segs, i: 0, t0: performance.now(), paused: false, total: segs.reduce((a, s) => a + s.d, 0), said10: false };
@@ -4860,7 +4920,7 @@
                 const n = todayCount(), s = streak();
                 box.innerHTML = `<button type="button" class="pa-row ${n >= 2 ? "pa-row-ok" : ""}" onclick="Postura.open(0)">
                     <span class="pa-row-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7.5v7M12 14.5l-3 6M12 14.5l3 6M8 10.5h8"/><path d="M5 3.5c-1 3-1 6 0 9" opacity=".55"/></svg></span>
-                    <span class="pa-row-txt"><b>Corretivo postural</b><small>4 exercícios guiados • ${Math.round(totalSec() / 60)} min • 2× ao dia${s > 1 ? ` • ${s} dias seguidos` : ""}</small></span>
+                    <span class="pa-row-txt"><b>Corretivo postural</b><small>${N} exercícios guiados • ${Math.round(totalSec() / 60)} min • 2× ao dia${s > 1 ? ` • ${s} dias seguidos` : ""}</small></span>
                     <span class="pa-row-cnt">Hoje ${n}/2</span>
                 </button>`;
             }
